@@ -2,20 +2,20 @@ package com.kari3600.me.statistics_rdf4j.percentile;
 
 import com.kari3600.me.statistics_rdf4j.CollectorUtil;
 import com.kari3600.me.statistics_rdf4j.SimpleAggregateNAryCollector;
-import com.kari3600.me.statistics_rdf4j.TDigestAggregateCollector;
+import com.kari3600.me.statistics_rdf4j.QuantileAggregateCollector;
 import org.eclipse.rdf4j.model.Value;
 import org.eclipse.rdf4j.model.impl.SimpleValueFactory;
 import org.eclipse.rdf4j.query.algebra.evaluation.ValueExprEvaluationException;
 
 public class ApproximatePercentileCollector extends SimpleAggregateNAryCollector {
-    private final TDigestAggregateCollector delegate = new TDigestAggregateCollector() {
+    private final QuantileAggregateCollector delegate = new QuantileAggregateCollector() {
         @Override
         protected Value computeValue() {
             if (percentile == null) {
                 return null;
             }
             return SimpleValueFactory.getInstance().createLiteral(
-                    tdigest.getQuantile(percentile)
+                    quantiles.getQuantile(percentile)
             );
         }
     };

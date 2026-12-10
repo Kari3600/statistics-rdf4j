@@ -22,6 +22,9 @@ public class ConditionalProbabilityCollector extends SimpleAggregateNAryCollecto
 
     @Override
     protected Value computeValue() {
+        if (total == 0) {
+            return null;
+        }
         return SimpleValueFactory.getInstance().createLiteral(
                 (double) matches / total
         );

@@ -14,6 +14,9 @@ public class ApproximatePercentileCollector extends SimpleAggregateNAryCollector
             if (percentile == null) {
                 return null;
             }
+            if (percentile < 0 || percentile > 1) {
+                throw new ValueExprEvaluationException("percentile must be between 0 and 1");
+            }
             return SimpleValueFactory.getInstance().createLiteral(
                     quantiles.getQuantile(percentile)
             );

@@ -12,6 +12,9 @@ public class ProbabilityCollector extends SimpleAggregateCollector {
 
     @Override
     public Value computeValue() {
+        if (total == 0) {
+            return null;
+        }
         return SimpleValueFactory.getInstance().createLiteral((double) matches / total);
     }
 

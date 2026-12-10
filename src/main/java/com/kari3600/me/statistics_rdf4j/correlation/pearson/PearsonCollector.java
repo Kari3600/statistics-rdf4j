@@ -11,7 +11,13 @@ public class PearsonCollector extends MultivariateStatisticCollector {
 
     @Override
     protected Literal computeValue() {
+        if (statistics.getN() < 2) {
+            return null;
+        }
         double[] std = statistics.getStandardDeviation();
+        if (std[0] == 0 || std[1] == 0) {
+            return null;
+        }
         return SimpleValueFactory.getInstance().createLiteral(
                 statistics.getCovariance().getEntry(0, 1) / (std[0] * std[1])
         );

@@ -21,5 +21,5 @@ public abstract class ErrorHoldingAggregateCollector implements AggregateCollect
     public boolean hasError() {
         return typeError != null;
     }
-    protected abstract Value computeValue();
+    protected abstract Value computeValue() throws ValueExprEvaluationException;
 }

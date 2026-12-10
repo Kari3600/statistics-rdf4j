@@ -6,12 +6,8 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static com.kari3600.me.statistics_rdf4j.TestUtil.assertUnboundAggregate;
-import static com.kari3600.me.statistics_rdf4j.TestUtil.query1Group1Var;
-import static com.kari3600.me.statistics_rdf4j.TestUtil.queryAll;
+import static com.kari3600.me.statistics_rdf4j.TestUtil.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNull;
 
 /**
  * Edge cases for {@code stat:pearson}.
@@ -178,7 +174,7 @@ public class PearsonEdgeTest {
                 }
                 """);
         assertEquals(1, rows.size());
-        BindingSet r = rows.get(0);
+        BindingSet r = rows.getFirst();
         assertEquals(1.0, ((Literal) r.getValue("corr")).doubleValue(), 1e-9);
         assertEquals(3.333333333333333, ((Literal) r.getValue("cov")).doubleValue(), 1e-9);
         assertEquals(4, ((Literal) r.getValue("n")).intValue());
@@ -206,14 +202,12 @@ public class PearsonEdgeTest {
         // External: undefined for n=1 (B) and zero-variance (C)
         BindingSet b = rows.get(1);
         assertEquals("B", b.getValue("g").stringValue());
-        assertFalse(b.hasBinding("corr"));
-        assertNull(b.getValue("corr"));
+        assertUnboundBinding(b, "corr");
         assertEquals(1, ((Literal) b.getValue("n")).intValue());
 
         BindingSet c = rows.get(2);
         assertEquals("C", c.getValue("g").stringValue());
-        assertFalse(c.hasBinding("corr"));
-        assertNull(c.getValue("corr"));
+        assertUnboundBinding(c, "corr");
         assertEquals(2, ((Literal) c.getValue("n")).intValue());
     }
 

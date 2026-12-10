@@ -71,14 +71,18 @@ public class TestUtil {
         if (rows.isEmpty()) {
             return null;
         }
-        return rows.get(0).getValue(variable);
+        return rows.getFirst().getValue(variable);
     }
 
     /** Assert a single result row whose aggregate variable is unbound (type-error / poison). */
     public static void assertUnboundAggregate(String dataset, String queryString, String variable) {
         List<BindingSet> rows = queryAll(dataset, queryString);
-        assertEquals(1, rows.size());
-        assertFalse(rows.get(0).hasBinding(variable));
-        assertNull(rows.get(0).getValue(variable));
+        assertEquals(1, rows.size(), "Expected 1 row but got: "+rows.size());
+        assertUnboundBinding(rows.getFirst(), variable);
+    }
+
+    public static void assertUnboundBinding(BindingSet bindingSet, String variable) {
+        assertFalse(bindingSet.hasBinding(variable), "expected no binding but got: "+bindingSet.getValue(variable));
+        assertNull(bindingSet.getValue(variable), "expected null but got: "+bindingSet.getValue(variable));
     }
 }
